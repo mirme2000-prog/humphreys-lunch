@@ -1,0 +1,23 @@
+{
+  "name": "험프리스 점심 지도",
+  "short_name": "점심 지도",
+  "start_url": "/humphreys-lunch/kr/",
+  "scope": "/humphreys-lunch/kr/",
+  "display": "standalone",
+  "background_color": "#ff5a36",
+  "theme_color": "#ff5a36",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -496,6 +496,116 @@ footer .disclaimer{ line-height:1.65; }
   *{ transition:none !important; animation:none !important; }
   .card:hover{ transform:none; }
 }
+
+/* ===== 만든이 배지 — 오른쪽 아래 고정 · 입체 · 테두리를 따라 도는 작은 별 ===== */
+.maker-badge {
+  --mb-top: #FFFDF9;
+  --mb-mid: #FDF5EA;
+  --mb-bot: #F2E5D3;
+  --mb-edge: #D3BE9F;
+  --mb-line: rgba(160, 118, 74, 0.30);
+  --mb-text: #B0401A;
+  --mb-hi: rgba(255, 255, 255, 0.98);
+  --mb-lo: rgba(150, 118, 80, 0.16);
+  --mb-drop: rgba(60, 42, 24, 0.22);
+  --mb-shadow-text: rgba(255, 255, 255, 0.75);
+  --mb-star: #E08A0E;
+  --mb-star-glow: rgba(255, 186, 92, 0.95);
+  position: fixed;
+  right: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--mb-line);
+  background: linear-gradient(180deg, var(--mb-top) 0%, var(--mb-mid) 52%, var(--mb-bot) 100%);
+  color: var(--mb-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  text-shadow: 0 1px 0 var(--mb-shadow-text);
+  box-shadow:
+    inset 0 1px 0 var(--mb-hi),
+    inset 0 -1px 0 var(--mb-lo),
+    0 3px 0 var(--mb-edge),
+    0 6px 12px var(--mb-drop);
+  transition: transform .09s ease, box-shadow .09s ease, filter .16s ease;
+}
+.maker-orbit {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.maker-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  animation: makerOrbit 6.5s linear infinite;
+  will-change: offset-distance;
+}
+.maker-star svg {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  display: block;
+  color: var(--mb-star);
+  filter: drop-shadow(0 0 2.5px var(--mb-star-glow));
+  animation: makerTwinkle 2.8s ease-in-out infinite;
+}
+@keyframes makerOrbit {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+@keyframes makerTwinkle {
+  0%, 100% { transform: scale(0.82); opacity: 0.78; }
+  50%      { transform: scale(1.10); opacity: 1; }
+}
+:root[data-theme="dark"] .maker-badge {
+  --mb-top: #31353B;
+  --mb-mid: #2A2E33;
+  --mb-bot: #212429;
+  --mb-edge: #0A0B0D;
+  --mb-line: rgba(255, 255, 255, 0.11);
+  --mb-text: #FFA57F;
+  --mb-hi: rgba(255, 255, 255, 0.14);
+  --mb-lo: rgba(0, 0, 0, 0.40);
+  --mb-drop: rgba(0, 0, 0, 0.58);
+  --mb-shadow-text: rgba(0, 0, 0, 0.55);
+  --mb-star: #FFC46B;
+  --mb-star-glow: rgba(255, 186, 92, 0.72);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .maker-badge {
+    --mb-top: #31353B;
+    --mb-mid: #2A2E33;
+    --mb-bot: #212429;
+    --mb-edge: #0A0B0D;
+    --mb-line: rgba(255, 255, 255, 0.11);
+    --mb-text: #FFA57F;
+    --mb-hi: rgba(255, 255, 255, 0.14);
+    --mb-lo: rgba(0, 0, 0, 0.40);
+    --mb-drop: rgba(0, 0, 0, 0.58);
+    --mb-shadow-text: rgba(0, 0, 0, 0.55);
+    --mb-star: #FFC46B;
+    --mb-star-glow: rgba(255, 186, 92, 0.72);
+  }
+}
 </style>
 </head>
 <body>
@@ -1354,6 +1464,128 @@ footer .disclaimer{ line-height:1.65; }
   }catch(e){ paintTheme("auto"); }
   render();
   renderHelper();
+})();
+</script>
+<!-- 만든이 배지: 스크롤과 관계없이 오른쪽 아래에 고정되고, 테두리(외곽선)를 따라 작은 별이 한 바퀴씩 돕니다. -->
+<div class="maker-badge" id="makerBadge" role="note" aria-label="만든이 윤준영">
+  <span>만든이 윤준영</span>
+  <span class="maker-orbit" aria-hidden="true">
+    <span class="maker-star" id="makerBadgeStar">
+      <svg viewBox="0 0 20 20" focusable="false" aria-hidden="true">
+        <path d="M10 0.5 L11.95 8.05 L19.5 10 L11.95 11.95 L10 19.5 L8.05 11.95 L0.5 10 L8.05 8.05 Z" fill="currentColor"/>
+        <path d="M10 4.4 L10.95 9.05 L15.6 10 L10.95 10.95 L10 15.6 L9.05 10.95 L4.4 10 L9.05 9.05 Z" fill="rgba(255,252,240,0.72)"/>
+      </svg>
+    </span>
+  </span>
+</div>
+<script>
+(function () {
+  var badge = document.getElementById("makerBadge");
+  if (!badge) return;
+  var orbit = badge.querySelector(".maker-orbit");
+  var star = document.getElementById("makerBadgeStar");
+  if (!orbit || !star) return;
+
+  var supportsPath = false;
+  try {
+    supportsPath = !!(window.CSS && CSS.supports && CSS.supports("offset-path", 'path("M 0 0 L 10 10 Z")'));
+  } catch (e) { supportsPath = false; }
+
+  var geo = null;
+  var rafId = null;
+
+  function geometry() {
+    var w = orbit.offsetWidth;
+    var h = orbit.offsetHeight;
+    if (!w || !h) return null;
+    var cs = getComputedStyle(badge);
+    var r = parseFloat(cs.borderTopLeftRadius);
+    if (!isFinite(r)) r = 12;
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    var straight = Math.max(0, w - 2 * r);
+    var side = Math.max(0, h - 2 * r);
+    var arc = (Math.PI * r) / 2;
+    return {
+      w: w, h: h, r: r,
+      straight: straight, side: side, arc: arc,
+      total: 2 * straight + 2 * side + 4 * arc
+    };
+  }
+
+  function pathData(g) {
+    var w = g.w, h = g.h, r = g.r;
+    return "M " + r + " 0" +
+      " H " + (w - r) +
+      " A " + r + " " + r + " 0 0 1 " + w + " " + r +
+      " V " + (h - r) +
+      " A " + r + " " + r + " 0 0 1 " + (w - r) + " " + h +
+      " H " + r +
+      " A " + r + " " + r + " 0 0 1 0 " + (h - r) +
+      " V " + r +
+      " A " + r + " " + r + " 0 0 1 " + r + " 0 Z";
+  }
+
+  function pointAt(g, d) {
+    var w = g.w, h = g.h, r = g.r;
+    d = ((d % g.total) + g.total) % g.total;
+    if (d <= g.straight) return { x: r + d, y: 0 };
+    d -= g.straight;
+    if (d <= g.arc) { var a1 = -Math.PI / 2 + d / (r || 1);
+      return { x: (w - r) + Math.cos(a1) * r, y: r + Math.sin(a1) * r }; }
+    d -= g.arc;
+    if (d <= g.side) return { x: w, y: r + d };
+    d -= g.side;
+    if (d <= g.arc) { var a2 = d / (r || 1);
+      return { x: (w - r) + Math.cos(a2) * r, y: (h - r) + Math.sin(a2) * r }; }
+    d -= g.arc;
+    if (d <= g.straight) return { x: (w - r) - d, y: h };
+    d -= g.straight;
+    if (d <= g.arc) { var a3 = Math.PI / 2 + d / (r || 1);
+      return { x: r + Math.cos(a3) * r, y: (h - r) + Math.sin(a3) * r }; }
+    d -= g.arc;
+    if (d <= g.side) return { x: 0, y: (h - r) - d };
+    d -= g.side;
+    var a4 = Math.PI + d / (r || 1);
+    return { x: r + Math.cos(a4) * r, y: r + Math.sin(a4) * r };
+  }
+
+  function startFallback() {
+    if (rafId) return;
+    var DUR = 6500, t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var g = geo || geometry();
+      if (g && g.total > 0) {
+        var p = (((ts - t0) % DUR) + DUR) % DUR / DUR;
+        var pt = pointAt(g, p * g.total);
+        star.style.transform = "translate(" + pt.x.toFixed(2) + "px," + pt.y.toFixed(2) + "px)";
+      }
+      rafId = requestAnimationFrame(step);
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  function apply() {
+    geo = geometry();
+    if (!geo) return;
+    if (supportsPath) {
+      star.style.offsetPath = 'path("' + pathData(geo) + '")';
+    } else {
+      startFallback();
+    }
+  }
+
+  apply();
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { apply(); }).observe(badge);
+  } else {
+    window.addEventListener("resize", apply);
+  }
+  window.addEventListener("orientationchange", function () { setTimeout(apply, 120); });
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(apply).catch(function () {});
+  }
 })();
 </script>
 </body>

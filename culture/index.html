@@ -538,14 +538,14 @@ footer .disclaimer{ line-height:1.65; }
         <span class="stat-k">무료 일정</span><span class="stat-v" id="statFree">0<small>개</small></span>
       </button>
       <button class="stat accent" type="button" data-stat="elder" aria-pressed="false" title="어르신 추천 일정만 보기">
-        <span class="stat-k">👴 어르신 추천</span><span class="stat-v" id="statElder">0<small>개</small></span>
+        <span class="stat-k">🧓 어르신 추천</span><span class="stat-v" id="statElder">0<small>개</small></span>
       </button>
     </div>
   </section>
 
   <section class="helper" aria-labelledby="helperTitle">
     <div class="helper-head">
-      <span class="hh-ico" aria-hidden="true">👴</span>
+      <span class="hh-ico" aria-hidden="true">🧓</span>
       <div>
         <h3 id="helperTitle">어르신 맞춤 추천 도우미</h3>
         <p>세 가지만 골라 주시면, 딱 맞는 일정 3개를 골라 이유와 함께 알려 드려요.</p>
@@ -595,7 +595,7 @@ footer .disclaimer{ line-height:1.65; }
       <button class="chip" type="button" data-cat="공연" aria-pressed="false">공연<span class="cnt" data-cnt="공연"></span></button>
       <button class="chip" type="button" data-cat="전시" aria-pressed="false">전시<span class="cnt" data-cnt="전시"></span></button>
       <button class="chip" type="button" data-cat="행사·체험" aria-pressed="false">행사·체험<span class="cnt" data-cnt="행사·체험"></span></button>
-      <button class="chip" type="button" data-cat="elder" aria-pressed="false">👴 어르신 추천<span class="cnt" data-cnt="elder"></span></button>
+      <button class="chip" type="button" data-cat="elder" aria-pressed="false">🧓 어르신 추천<span class="cnt" data-cnt="elder"></span></button>
       <button class="chip" type="button" data-cat="fav" aria-pressed="false">⭐ 찜한 일정<span class="cnt" data-cnt="fav"></span></button>
     </div>
     <div class="searchrow">
@@ -984,7 +984,7 @@ footer .disclaimer{ line-height:1.65; }
         '<span class="glyph" aria-hidden="true">'+(GLYPH[ev.cat]||"🎫")+'</span>' +
       '</div>' +
       '<div class="card-body">' +
-        '<p class="kicker">'+esc(ev.cat)+'<span class="dot" aria-hidden="true"></span>'+esc(ev.genreLabel)+'<span class="dot" aria-hidden="true"></span>'+esc(ev.status)+(ev.isElder?'<span class="er">👴 어르신 추천</span>':'')+'</p>' +
+        '<p class="kicker">'+esc(ev.cat)+'<span class="dot" aria-hidden="true"></span>'+esc(ev.genreLabel)+'<span class="dot" aria-hidden="true"></span>'+esc(ev.status)+(ev.isElder?'<span class="er">🧓 어르신 추천</span>':'')+'</p>' +
         '<h3>'+esc(ev.title)+'</h3>' +
         '<dl class="meta">' +
           '<div class="row"><dt class="k">날짜</dt><dd class="v"><strong>'+esc(rangeText(ev))+'</strong></dd></div>' +

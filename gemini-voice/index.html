@@ -268,12 +268,23 @@
 
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
+      const nowStr = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'long',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date());
+
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: '너는 친절한 한국어 음성 비서야. 음성으로 듣기 편하게 핵심 위주로 자연스럽고 간결하게 대답해줘.' }]
+            parts: [{ text: `너는 친절한 한국어 음성 비서야. 현재 한국 시각은 ${nowStr}이야. 음성으로 듣기 편하게 핵심 위주로 자연스럽고 간결하게 대답해줘.` }]
           },
           contents: conversationHistory
         })

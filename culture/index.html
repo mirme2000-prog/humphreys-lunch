@@ -617,7 +617,7 @@ footer .disclaimer{ line-height:1.65; }
       <span class="logo" aria-hidden="true">🎭</span>
       <div>
         <h1>평택·오산·수원·동탄 문화예술 대시보드</h1>
-        <p class="sub">공연·전시·행사 한눈에 · 어르신께 좋은 일정 표시 · <span id="baseDate">2026.12.15</span> 기준</p>
+        <p class="sub">공연·전시·행사 한눈에 · 어르신께 좋은 일정 표시 · <span id="baseDate">2026.12.21</span> 기준</p>
       </div>
     </div>
     <div class="top-actions">
@@ -634,7 +634,7 @@ footer .disclaimer{ line-height:1.65; }
 <main class="wrap" id="main">
   <section class="hero" aria-labelledby="heroTitle">
     <h2 id="heroTitle">평택·오산·수원·동탄에서 <em>지금 볼 수 있는</em> 문화예술</h2>
-    <p class="lead">평택시문화재단·오산문화재단·수원문화재단·경기아트센터·수원시립미술관·화성시문화관광재단의 공식 안내를 2026년 12월 15일 기준으로 모았습니다. 이미 지난 일정은 빼고, 오늘부터 관람할 수 있거나 앞으로 예정된 공연·전시·행사만 담았어요.</p>
+    <p class="lead">평택시문화재단·오산문화재단·수원문화재단·경기아트센터·수원시립미술관·화성시문화관광재단의 공식 안내를 2026년 12월 21일 기준으로 모았습니다. 이미 지난 일정은 빼고, 오늘부터 관람할 수 있거나 앞으로 예정된 공연·전시·행사만 담았어요.</p>
     <div class="stats" id="stats" role="group" aria-label="일정 요약 — 카드를 누르면 목록이 그 조건으로 걸러집니다">
       <button class="stat" type="button" data-stat="all" aria-pressed="true" title="모든 조건을 풀고 전체 일정 보기">
         <span class="stat-k">전체 일정</span><span class="stat-v" id="statTotal">0<small>개</small></span>
@@ -798,47 +798,11 @@ footer .disclaimer{ line-height:1.65; }
   var KEY_BIG = "ptosan.bigfont.v1";
   var KEY_THEME = "ptosan.theme.v1";
 
-  /* ---------- 2026-12-15 기준 실제 일정 ---------- */
+  /* ---------- 2026-12-21 기준 실제 일정 ---------- */
   var EVENTS = [
     /* ===== 평택 — 공연 ===== */
     {
-      id:"pt-bballae", title:"뮤지컬 [빨래]", region:"평택", cat:"공연", group:"theater", genreLabel:"뮤지컬",
-      start:"2026-12-19", end:"2026-12-19", timeText:"14:00 / 18:30 (2회)", day:true, evening:true,
-      venue:"남부문화예술회관 대공연장", addr:"평택시 중앙로 277", running:"165분(중간 쉼 15분)",
-      fee:"전석 30,000원", feeType:"paid",
-      age:"14세 이상 (8~13세는 보호자 동반 시 관람 가능)",
-      status:"예매중", statusKind:"open", contact:"031-669-0913",
-      url:"https://www.pccf.or.kr/pfmc/pfmcView.do?pfmcSn=2611040001",
-      elderScore:58,
-      elderReason:"",
-      tags:["뮤지컬","가족","효도","남부문화예술회관"]
-    },
-    {
-      id:"pt-gugak", title:"평택시립국악관현악단 제13회 정기연주회 <송년음악회>", region:"평택", cat:"공연", group:"music", genreLabel:"국악",
-      start:"2026-12-19", end:"2026-12-19", timeText:"17:00 (1회)", day:false, evening:true,
-      venue:"평택아트센터 대공연장", addr:"평택시 고덕로 310", running:"100분(중간 쉼 15분)",
-      fee:"R석 20,000원 · S석 15,000원 · A석 10,000원", feeType:"cheap", feeMin:10000, feeFrom:10000,
-      age:"48개월 이상",
-      status:"예매중", statusKind:"open", contact:"031-669-0854",
-      url:"https://www.pccf.or.kr/pfmc/pfmcView.do?pfmcSn=2611230001",
-      elderScore:95,
-      elderReason:"우리 가락 국악관현악에 첼로·일렉기타 협연까지 더한 송년 무대예요. 가장 싼 좌석이 1만원이고, 오후 5시라 저녁 식사 전에 다녀오기 좋아요.",
-      tags:["국악","관현악","송년","전통","평택시립"]
-    },
-    {
-      id:"pt-choi", title:"마에스트로 최선용 아듀 2026 겨울 이야기", region:"평택", cat:"공연", group:"music", genreLabel:"클래식",
-      start:"2026-12-20", end:"2026-12-20", timeText:"19:00 (1회)", day:false, evening:true,
-      venue:"평택아트센터 대공연장", addr:"평택시 고덕로 310", running:"120분",
-      fee:"무료", feeType:"free", feeMin:0,
-      age:"8세 이상 (초등학생 이상)",
-      status:"무료", statusKind:"free", contact:"031-657-3393",
-      url:"https://www.pccf.or.kr/pfmc/pfmcView.do?pfmcSn=2612090001",
-      elderScore:80,
-      elderReason:"오케스트라와 오페라 합창단이 함께하는 송년 음악회를 무료로 볼 수 있어요. 다만 저녁 7시 시작이라 끝나면 9시가 넘으니 귀가 차편을 미리 생각해 두세요.",
-      tags:["클래식","오케스트라","무료","송년","평택페스타"]
-    },
-    {
-      id:"pt-nayoon", title:"나윤선 크리스마스 콘서트", region:"평택", cat:"공연", group:"music", genreLabel:"재즈",
+      id:"pt-nayoon", title:"나윤선 크리스마스 콘서트 <Jazz for Christmas>", region:"평택", cat:"공연", group:"music", genreLabel:"재즈",
       start:"2026-12-24", end:"2026-12-24", timeText:"19:30 (1회)", day:false, evening:true,
       venue:"평택아트센터 대공연장", addr:"평택시 고덕로 310", running:"80분(중간 쉼 없음)",
       fee:"R석 50,000원 · S석 30,000원", feeType:"paid",
@@ -903,38 +867,40 @@ footer .disclaimer{ line-height:1.65; }
       venue:"평택아트센터 대공연장", addr:"평택시 고덕로 310", running:"160분(중간 쉼 20분 포함)",
       fee:"젤리클·VIP 180,000원 · R 150,000원 · S 120,000원 · A 80,000원", feeType:"paid", feeMin:80000,
       age:"8세 이상 (초등학생 이상)",
-      status:"12.18(금) 16:00 예매 오픈", statusKind:"plan", contact:"031-669-0814",
+      status:"예매중", statusKind:"open", contact:"031-669-0814",
       url:"https://www.pccf.or.kr/pfmc/pfmcView.do?pfmcSn=2612080001",
       elderScore:22,
       elderReason:"",
       tags:["뮤지컬","캣츠","내한","대형"]
     },
     {
-      id:"pt-connect", title:"평택 아트 커넥트 콘서트", region:"평택", cat:"공연", group:"music", genreLabel:"클래식",
-      start:"2026-12-15", end:"2026-12-15", timeText:"19:30 (1회)", day:false, evening:true,
-      venue:"남부문화예술회관 대공연장", addr:"평택시 중앙로 277", running:"100분(중간 쉼 10분)",
-      fee:"전석 5,000원", feeType:"cheap", feeMin:5000, feeFrom:5000,
-      age:"5세 이상",
-      status:"판매 마감", statusKind:"closed", contact:"031-669-0913",
-      url:"https://www.pccf.or.kr/pfmc/pfmcView.do?pfmcSn=2611260001",
-      elderScore:30,
+      id:"pt-joohyunmi", title:"2027 주현미 전국투어 콘서트 <내 인생의 노래> - 평택", region:"평택", cat:"공연", group:"music", genreLabel:"트로트",
+      start:"2027-01-31", end:"2027-01-31", timeText:"18:00 (1회)", day:false, evening:true,
+      venue:"평택아트센터 대공연장", addr:"평택시 고덕로 310", running:"120분",
+      fee:"R석 121,000원 · S석 99,000원", feeType:"paid", feeMin:99000,
+      age:"8세 이상 (초등학생 이상)",
+      status:"예매중", statusKind:"open", contact:"02-6012-1581",
+      url:"https://www.pccf.or.kr/pfmc/pfmcView.do?pfmcSn=2612160001",
+      elderScore:58,
       elderReason:"",
-      tags:["클래식","실내악","김포","교류"]
+      tags:["트로트","주현미","콘서트","전국투어"]
+    },
+
+    /* ===== 평택 — 전시 ===== */
+    {
+      id:"pt-exhibit", title:"2026 평택문화예술활동 지원사업 결과공유전시", region:"평택", cat:"전시", group:"exhibit", genreLabel:"기획전시",
+      start:"2026-12-01", end:"2026-12-29", timeText:"10:00~18:00", day:true, evening:false,
+      venue:"평택아트센터 1층 통합로비 · 전시실", addr:"평택시 고덕로 310", running:"자유 관람",
+      fee:"무료", feeType:"free", feeMin:0,
+      age:"전체 관람가",
+      status:"관람 중", statusKind:"free", contact:"031-669-0937",
+      url:"https://www.pccf.or.kr/exhbt/exhbtView.do?pfmcSn=2611190001",
+      elderScore:94,
+      elderReason:"1층 로비에서 무료로 열리는 전시라 계단이나 엘리베이터 없이 편하게 둘러볼 수 있어요. 낮 10시~6시 사이 아무 때나 가시면 되고, 별도 신청도 필요 없습니다.",
+      tags:["전시","무료","평택아트센터","지역예술인","1층"]
     },
 
     /* ===== 오산 — 공연 ===== */
-    {
-      id:"os-choir", title:"2026 오산시여성합창단 창단40주년 제24회 정기연주회", region:"오산", cat:"공연", group:"music", genreLabel:"합창",
-      start:"2026-12-19", end:"2026-12-19", timeText:"18:00 (1회)", day:false, evening:true,
-      venue:"오산문화예술회관 대공연장", addr:"오산시 현충로 100", running:"120분",
-      fee:"전석 무료", feeType:"free", feeMin:0,
-      age:"5세 이상",
-      status:"무료", statusKind:"free", contact:"010-7666-8022",
-      url:"https://www.osan.go.kr/arts/program/view.do?mId=0101010000&idx=5983",
-      elderScore:92,
-      elderReason:"전석 무료인 합창 무대예요. 창단 40주년 기념 연주회라 익숙한 곡이 많고, 오산문화예술회관 대공연장에서 열립니다. 좌석 확인은 010-7666-8022로 문의하세요.",
-      tags:["합창","무료","오산시여성합창단","기념"]
-    },
     {
       id:"os-alice", title:"뮤지컬 <이상한 나라의 앨리스: 완다랜드>", region:"오산", cat:"공연", group:"theater", genreLabel:"뮤지컬",
       start:"2026-12-26", end:"2026-12-26", timeText:"11:00 / 14:00", day:true, evening:false,
@@ -948,31 +914,31 @@ footer .disclaimer{ line-height:1.65; }
       tags:["뮤지컬","가족","손주","크리스마스","오산시민할인"]
     },
     {
-      id:"os-newyear", title:"2027 신년콘서트", region:"오산", cat:"공연", group:"music", genreLabel:"콘서트",
+      id:"os-hellokabot", title:"뮤지컬 헬로카봇 시즌10", region:"오산", cat:"공연", group:"theater", genreLabel:"어린이 뮤지컬",
+      start:"2027-01-16", end:"2027-01-17", timeText:"1/16 11:00, 14:00, 16:30 · 1/17 11:00, 14:00", day:true, evening:false,
+      venue:"오산문화예술회관 대공연장", addr:"오산시 현충로 100", running:"공연 시간 미공지",
+      fee:"1층 42,000원(정상가 70,000원) · 2층 36,000원(정상가 60,000원)", feeType:"paid", feeMin:36000,
+      age:"24개월 이상 (24개월 미만 입장 불가)",
+      status:"예매중", statusKind:"open", contact:"1588-7890",
+      url:"https://www.osan.go.kr/arts/program/view.do?mId=0101010000&idx=6023",
+      elderScore:36,
+      elderReason:"",
+      tags:["뮤지컬","어린이","헬로카봇","손주"]
+    },
+    {
+      id:"os-newyear", title:"김장훈 2027 신년콘서트", region:"오산", cat:"공연", group:"music", genreLabel:"콘서트",
       start:"2027-01-30", end:"2027-01-30", timeText:"17:00 (1회)", day:false, evening:true,
       venue:"오산문화예술회관 대공연장", addr:"오산시 현충로 100", running:"120분(중간 쉼 없음)",
-      fee:"요금 미정 (재단 공지 예정)", feeType:"unknown", feeMin:0,
+      fee:"전석 30,000원 · 청소년 20,000원 (국가유공자·장애인 50%)", feeType:"paid", feeMin:30000,
       age:"8세 이상",
-      status:"일정 공지", statusKind:"open", contact:"031-379-9999",
+      status:"12.21(월) 14:00 예매 오픈", statusKind:"plan", contact:"031-379-9999",
       url:"https://www.osan.go.kr/arts/program/view.do?mId=0101010000&idx=6003",
-      elderScore:40,
-      elderReason:"",
-      tags:["신년","콘서트","오산문화재단"]
+      elderScore:86,
+      elderReason:"김장훈이 여는 2027 신년콘서트예요. 오후 5시 공연에 2시간이고, 전석 3만원으로 값이 부담 없습니다. 티켓은 12월 21일(월) 오후 2시부터 오산문화재단 홈페이지에서 열려요.",
+      tags:["신년","콘서트","김장훈","오산문화재단"]
     },
 
-    /* ===== 전시·체험 ===== */
-    {
-      id:"pt-exhibit", title:"2026 평택문화예술활동 지원사업 결과공유전시", region:"평택", cat:"전시", group:"exhibit", genreLabel:"기획전시",
-      start:"2026-12-01", end:"2026-12-29", timeText:"10:00~18:00", day:true, evening:false,
-      venue:"평택아트센터 1층 통합로비 · 전시실", addr:"평택시 고덕로 310", running:"자유 관람",
-      fee:"무료", feeType:"free", feeMin:0,
-      age:"전체 관람가",
-      status:"관람 중", statusKind:"free", contact:"031-669-0937",
-      url:"https://www.pccf.or.kr/exhbt/exhbtView.do?pfmcSn=2611190001",
-      elderScore:94,
-      elderReason:"1층 로비에서 무료로 열리는 전시라 계단이나 엘리베이터 없이 편하게 둘러볼 수 있어요. 낮 10시~6시 사이 아무 때나 가시면 되고, 별도 신청도 필요 없습니다.",
-      tags:["전시","무료","평택아트센터","지역예술인","1층"]
-    },
+    /* ===== 오산 — 전시·체험 ===== */
     {
       id:"os-impression", title:"인상주의 시대의 거장 레플리카 展", region:"오산", cat:"전시", group:"exhibit", genreLabel:"기획전시",
       start:"2026-11-24", end:"2027-02-28", timeText:"10:00~18:00", day:true, evening:false,
@@ -1025,42 +991,6 @@ footer .disclaimer{ line-height:1.65; }
 
     /* ===== 수원 — 공연 ===== */
     {
-      id:"sw-symphony", title:"수원시립교향악단 제307회 정기연주회 — 베토벤 교향곡 제9번 <합창>", region:"수원", cat:"공연", group:"music", genreLabel:"클래식",
-      start:"2026-12-17", end:"2026-12-17", timeText:"19:30 (1회)", day:false, evening:true,
-      venue:"수원SK아트리움 대공연장", addr:"수원시 장안구 이목로 24-25", running:"65분",
-      fee:"R석 20,000원 · S석 10,000원 (수원시민 20% 할인)", feeType:"cheap", feeMin:10000, feeFrom:10000,
-      age:"초등학생 이상",
-      status:"예매중", statusKind:"open", contact:"031-250-5362",
-      url:"http://www.artsuwon.or.kr/?p=10_view&p_idx=5008",
-      elderScore:90,
-      elderReason:"베토벤 교향곡 9번 '합창'을 65분으로 짧게 들려주는 무대예요. 가장 싼 S석이 1만원이고 수원시민은 20% 더 할인됩니다. 저녁 7시 30분에 시작해 끝나면 8시 35분쯤이니 귀가 차편을 생각해 두세요.",
-      tags:["클래식","베토벤","합창","수원시립교향악단","저렴","실내"]
-    },
-    {
-      id:"sw-messiah", title:"국립합창단 <헨델 메시아>", region:"수원", cat:"공연", group:"music", genreLabel:"합창",
-      start:"2026-12-19", end:"2026-12-19", timeText:"17:00 (1회)", day:false, evening:true,
-      venue:"수원SK아트리움 대공연장", addr:"수원시 장안구 이목로 24-25", running:"약 2시간(중간 쉼 포함)",
-      fee:"R석 30,000원 · S석 20,000원 · A석 10,000원 (65세 이상 50% 할인)", feeType:"cheap", feeMin:10000, feeFrom:10000,
-      age:"8세 이상",
-      status:"예매중", statusKind:"open", contact:"031-250-5300",
-      url:"https://www.swcf.or.kr/?p=29_view&idx=3064",
-      elderScore:96,
-      elderReason:"헨델 <메시아>의 '할렐루야'를 국립합창단과 오케스트라로 듣는 송년 무대예요. 65세 이상은 R석도 50% 할인돼 1만 5천원이고 A석은 1만원입니다. 주민등록증을 챙기시고, 토요일 오후 5시라 저녁 식사 전에 다녀오기 좋아요.",
-      tags:["합창","메시아","헨델","국립합창단","경로할인","실내"]
-    },
-    {
-      id:"sw-xmas-melody", title:"크리스마스 멜로디 (라틴 키친 루나)", region:"수원", cat:"공연", group:"music", genreLabel:"라틴·월드뮤직",
-      start:"2026-12-19", end:"2026-12-19", timeText:"16:00 (1회)", day:true, evening:false,
-      venue:"정조테마공연장", addr:"수원시 팔달구 정조로 817", running:"공연 시간 미공지",
-      fee:"전석 30,000원", feeType:"paid", feeMin:30000,
-      age:"8세 이상",
-      status:"예매중", statusKind:"open", contact:"031-290-3573",
-      url:"https://www.swcf.or.kr/?p=29_view&idx=3025",
-      elderScore:80,
-      elderReason:"한옥 공연장인 정조테마공연장에서 오후 4시에 시작하는 크리스마스 무대예요. 낮 시간이라 어두워지기 전에 다녀오실 수 있습니다. 다만 관람객 전용 주차장이 없어 인근 공영주차장을 이용해야 해요.",
-      tags:["크리스마스","라틴","한옥","정조테마공연장","낮공연"]
-    },
-    {
       id:"sw-letsnow", title:"2026 수원시립예술단 크리스마스 특별기획콘서트 <Let it Snow>", region:"수원", cat:"공연", group:"music", genreLabel:"콘서트",
       start:"2026-12-23", end:"2026-12-23", timeText:"19:30 (1회)", day:false, evening:true,
       venue:"수원SK아트리움 대공연장", addr:"수원시 장안구 이목로 24-25", running:"120분",
@@ -1071,30 +1001,6 @@ footer .disclaimer{ line-height:1.65; }
       elderScore:86,
       elderReason:"크리스마스 캐럴과 오케스트라·합창, 뮤지컬배우 최재림과 서도밴드 무대를 한자리에 모은 송년 콘서트예요. 전석 1만원으로 값이 부담 없고 수원시민은 20% 더 할인됩니다. 저녁 7시 30분 시작, 2시간 공연이에요.",
       tags:["크리스마스","캐럴","수원시립예술단","저렴","실내"]
-    },
-    {
-      id:"sw-noliter", title:"정조K스테이지 — 놀이터 : 겨울편 (전통놀이 체험)", region:"수원", cat:"행사·체험", group:"exhibit", genreLabel:"전통놀이 체험",
-      start:"2026-12-05", end:"2026-12-19", timeText:"13:00~16:30 (매주 토요일)", day:true, evening:false,
-      venue:"정조테마공연장 어울마당", addr:"수원시 팔달구 정조로 817", running:"자유 참여",
-      fee:"무료", feeType:"free", feeMin:0,
-      age:"전 연령",
-      status:"행사 중", statusKind:"free", contact:"031-290-3577",
-      url:"https://www.swcf.or.kr/?p=29_view&idx=3083",
-      elderScore:72,
-      elderReason:"전통 복장을 입은 '놀이장인'과 함께 마당에서 우리 전통놀이를 무료로 체험할 수 있어요. 12월 19일 토요일이 마지막 날이고, 야외 마당이라 따뜻하게 입고 가셔야 합니다.",
-      tags:["전통놀이","무료","가족","야외","정조테마공연장"]
-    },
-    {
-      id:"sw-ggac-year", title:"경기아트센터 송년음악회 — 경기시나위오케스트라 창단 30주년 <사유하는 계절>", region:"수원", cat:"공연", group:"music", genreLabel:"국악관현악",
-      start:"2026-12-19", end:"2026-12-19", timeText:"17:00 (1회)", day:false, evening:true,
-      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"120분(중간 쉼 15분)",
-      fee:"R석 40,000원 · S석 30,000원 · A석 20,000원 · 만원의행복석", feeType:"paid", feeMin:10000, feeFrom:10000,
-      age:"5세 이상 (2021년 포함 이전 출생자)",
-      status:"예매중", statusKind:"open", contact:"031-289-6472",
-      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000239",
-      elderScore:93,
-      elderReason:"판굿과 창부타령, 태평소 산조를 국악관현악으로 듣는 송년 무대예요. 우리 가락이 익숙한 분께 좋고, 1만원짜리 '만원의행복석'이 따로 있습니다. 수원시청역에서 걸어서 5분 거리예요.",
-      tags:["국악","관현악","송년","경기시나위","만원의행복석"]
     },
     {
       id:"sw-laundry", title:"뮤지컬 <빨래> - 수원", region:"수원", cat:"공연", group:"theater", genreLabel:"뮤지컬",
@@ -1119,6 +1025,138 @@ footer .disclaimer{ line-height:1.65; }
       elderScore:42,
       elderReason:"",
       tags:["가족","음악극","라이브드로잉","손주"]
+    },
+    {
+      id:"sw-classic-dinner", title:"<클래식 만찬>", region:"수원", cat:"공연", group:"music", genreLabel:"클래식",
+      start:"2026-12-25", end:"2026-12-25", timeText:"17:00 (1회)", day:false, evening:true,
+      venue:"경기아트센터 소극장", addr:"수원시 팔달구 효원로307번길 20", running:"80분",
+      fee:"R석 20,000원 · S석 10,000원 · 만원의행복석 10,000원", feeType:"cheap", feeMin:10000, feeFrom:10000,
+      age:"7세 이상 (2019년생 포함 이전 출생자)",
+      status:"예매중", statusKind:"open", contact:"031-230-3267",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000233",
+      elderScore:90,
+      elderReason:"크리스마스 저녁에 클래식 명곡부터 영화음악, 캐럴까지 들려주는 실내악 무대예요. 오후 5시라 저녁 식사 전에 다녀오기 좋고, S석이 1만원입니다. 70세 이상 경기도민은 '만원의 행복석'으로 1만원에 볼 수 있어요(증빙 지참).",
+      tags:["클래식","크리스마스","실내악","저렴","만원의행복석"]
+    },
+    {
+      id:"sw-playlist", title:"PLAY:LIST <정준일 X 신인류 콘서트>", region:"수원", cat:"공연", group:"music", genreLabel:"대중음악",
+      start:"2026-12-27", end:"2026-12-27", timeText:"15:00 (1회)", day:true, evening:false,
+      venue:"경기아트센터 소극장", addr:"수원시 팔달구 효원로307번길 20", running:"130분(중간 쉼 없음)",
+      fee:"R석 50,000원 · S석 30,000원 · 만원의행복석 10,000원", feeType:"paid", feeMin:10000, feeFrom:10000,
+      age:"7세 이상 (2019년생 포함 이전 출생자)",
+      status:"예매중", statusKind:"open", contact:"031-230-3265",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000219",
+      elderScore:64,
+      elderReason:"",
+      tags:["콘서트","정준일","신인류","만원의행복석"]
+    },
+    {
+      id:"sw-sinawe", title:"경기 공연예술 어워즈 대상작 앙코르 공연 <신아위 : ORDER IN CHAOS>", region:"수원", cat:"공연", group:"theater", genreLabel:"무용",
+      start:"2026-12-30", end:"2026-12-30", timeText:"19:30 (1회)", day:false, evening:true,
+      venue:"경기아트센터 소극장", addr:"수원시 팔달구 효원로307번길 20", running:"60분",
+      fee:"무료 (지정좌석제 · 사전 예매 필요)", feeType:"free", feeMin:0,
+      age:"7세 이상 (2019년 포함 이전 출생자)",
+      status:"무료 · 예매 마감 12.27 17:00", statusKind:"free", contact:"031-230-3336",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000246",
+      elderScore:76,
+      elderReason:"경기 공연예술 어워즈 대상을 받은 마홀라컴퍼니의 무용 작품을 다시 선보이는 무료 공연이에요. 무속음악 '시나위'에서 출발한 60분 무대이고, 지정좌석제라 예약이 필요해요. 예약은 12월 27일 오후 5시까지예요.",
+      tags:["무용","전통","무료","시나위","경기아트센터"]
+    },
+    {
+      id:"sw-year-end", title:"수원시민과 함께하는 <2026 수원특례시 송년음악회>", region:"수원", cat:"공연", group:"music", genreLabel:"송년음악회",
+      start:"2026-12-31", end:"2026-12-31", timeText:"20:00 (1회)", day:false, evening:true,
+      venue:"수원SK아트리움 대공연장", addr:"수원시 장안구 이목로 24-25", running:"100분",
+      fee:"전석 10,000원 (수원시민 20% 할인)", feeType:"cheap", feeMin:10000, feeFrom:10000,
+      age:"초등학생 이상",
+      status:"12.21(월) 예매 오픈", statusKind:"plan", contact:"031-250-5362",
+      url:"http://www.artsuwon.or.kr/?p=10_view&p_idx=5189",
+      elderScore:88,
+      elderReason:"수원시립교향악단과 합창단, 가수 인순이가 함께하는 송년음악회예요. 전석 1만원으로 값이 부담 없고 수원시민은 20% 더 할인됩니다. 저녁 8시 시작이라 끝나면 10시가 되니 귀가 차편을 미리 생각해 두세요. 예매는 12월 21일부터 30일까지예요.",
+      tags:["송년","음악회","인순이","수원시립교향악단","저렴","실내"]
+    },
+    {
+      id:"sw-gwanghwamun", title:"뮤지컬 <광화문연가> - 수원", region:"수원", cat:"공연", group:"theater", genreLabel:"뮤지컬",
+      start:"2027-01-02", end:"2027-01-03", timeText:"1/2 14:00, 18:30 · 1/3 14:00, 18:30", day:true, evening:true,
+      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"155분(중간 쉼 20분)",
+      fee:"VIP석 158,000원 · R석 138,000원 · S석 110,000원 · A석 77,000원", feeType:"paid", feeMin:77000,
+      age:"8세 이상 (미취학 아동 입장 불가)",
+      status:"예매중", statusKind:"open", contact:"1688-6675",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000189",
+      elderScore:80,
+      elderReason:"이문세의 노래를 모은 대표 뮤지컬을 새해 첫 주말에 만나요. 오후 2시 낮 공연이 있어 다녀오기 편하고, 2019년생 포함 이전 출생 8세 이상 관람할 수 있어요. 가장 저렴한 A석은 7만 7천원이에요.",
+      tags:["뮤지컬","광화문연가","이문세","신년","낮공연"]
+    },
+    {
+      id:"sw-heogak", title:"2026-27 허각 전국투어 콘서트 <공연각: 사이> in 수원", region:"수원", cat:"공연", group:"music", genreLabel:"대중음악",
+      start:"2027-01-09", end:"2027-01-09", timeText:"17:00 (1회)", day:false, evening:true,
+      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"120분",
+      fee:"VIP석 154,000원 · R석 143,000원", feeType:"paid", feeMin:143000,
+      age:"만 7세 이상 (2019년 포함 이전 출생자)",
+      status:"예매중", statusKind:"open", contact:"1522-2061",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000254",
+      elderScore:50,
+      elderReason:"",
+      tags:["콘서트","허각","발라드"]
+    },
+    {
+      id:"sw-ghibli", title:"지브리＆디즈니 영화음악 FESTA - 2027", region:"수원", cat:"공연", group:"music", genreLabel:"영화음악",
+      start:"2027-01-10", end:"2027-01-10", timeText:"14:00 (1회)", day:true, evening:false,
+      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"120분(중간 쉼 15분 포함)",
+      fee:"VIP 100,000원 · R 80,000원 · S 60,000원 · A 50,000원", feeType:"paid", feeMin:50000,
+      age:"만 5세 이상 (2021년 포함 이전 출생자)",
+      status:"예매중", statusKind:"open", contact:"010-8675-4559",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000253",
+      elderScore:86,
+      elderReason:"지브리와 디즈니 영화에 흘렀던 익숙한 음악을 오케스트라로 듣는 무대예요. 일요일 오후 2시 낮 공연이라 어두워지기 전에 다녀오실 수 있습니다. 가장 저렴한 A석은 5만원이에요.",
+      tags:["영화음악","지브리","디즈니","오케스트라","낮공연"]
+    },
+    {
+      id:"sw-flysky", title:"2027 FLY TO THE SKY TOUR : Ⅱ - 수원", region:"수원", cat:"공연", group:"music", genreLabel:"대중음악",
+      start:"2027-01-16", end:"2027-01-17", timeText:"1/16 18:00 · 1/17 17:00", day:false, evening:true,
+      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"120분",
+      fee:"VIP석 143,000원 · R석 132,000원 · S석 110,000원", feeType:"paid", feeMin:110000,
+      age:"만 7세 이상",
+      status:"예매중", statusKind:"open", contact:"1522-4248",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000248",
+      elderScore:58,
+      elderReason:"",
+      tags:["콘서트","플라이투더스카이","R&B"]
+    },
+    {
+      id:"sw-eeunkyul", title:"이은결 30주년 <ONE OF ONE> - 수원", region:"수원", cat:"공연", group:"theater", genreLabel:"마술",
+      start:"2027-01-29", end:"2027-01-31", timeText:"1/29 19:30 · 1/30 14:00, 18:30 · 1/31 14:00", day:true, evening:true,
+      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"120분(중간 쉼 없음)",
+      fee:"R석 110,000원 · S석 88,000원 · A석 66,000원 · B석 44,000원", feeType:"paid", feeMin:44000,
+      age:"6세 이상 (2021년생 포함 이전 출생자)",
+      status:"예매중", statusKind:"open", contact:"1544-3494",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000236",
+      elderScore:52,
+      elderReason:"",
+      tags:["마술","이은결","가족","공연"]
+    },
+    {
+      id:"sw-innsafam", title:"라이브 시트콤 뮤지컬 <인싸가족> - 수원", region:"수원", cat:"공연", group:"theater", genreLabel:"뮤지컬",
+      start:"2027-02-13", end:"2027-02-14", timeText:"2/13 11:00, 14:00, 16:30 · 2/14 11:00, 14:00, 16:30", day:true, evening:false,
+      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"공연 시간 미공지",
+      fee:"R석 70,000원 · S석 60,000원", feeType:"paid", feeMin:60000,
+      age:"24개월 이상",
+      status:"예매중", statusKind:"open", contact:"1588-0766",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000250",
+      elderScore:36,
+      elderReason:"",
+      tags:["뮤지컬","시트콤","가족","손주"]
+    },
+    {
+      id:"sw-hellokabot", title:"2027 뮤지컬 헬로카봇 <카봇크루가 되어줘> - 수원", region:"수원", cat:"공연", group:"theater", genreLabel:"어린이 뮤지컬",
+      start:"2027-03-27", end:"2027-03-28", timeText:"3/27 11:00, 14:00, 16:30 · 3/28 11:00, 14:00", day:true, evening:false,
+      venue:"경기아트센터 대극장", addr:"수원시 팔달구 효원로307번길 20", running:"70분",
+      fee:"R석 70,000원 · S석 55,000원", feeType:"paid", feeMin:55000,
+      age:"24개월 이상",
+      status:"예매중", statusKind:"open", contact:"031-234-4501",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000252",
+      elderScore:28,
+      elderReason:"",
+      tags:["뮤지컬","어린이","헬로카봇","손주"]
     },
 
     /* ===== 수원 — 전시 ===== */
@@ -1171,6 +1209,30 @@ footer .disclaimer{ line-height:1.65; }
       tags:["전시","무료","한지","농업박물관","실내"]
     },
     {
+      id:"sw-butterfly", title:"국립농업박물관 개관 4주년 기념 곤충체험전 <나비효과: 나비 정원으로의 초대>", region:"수원", cat:"전시", group:"exhibit", genreLabel:"곤충체험전",
+      start:"2026-12-15", end:"2027-02-14", timeText:"화~일 10:00~17:00 (월요일·1월 1일·설 당일·2월 10일 휴관)", day:true, evening:false,
+      venue:"국립농업박물관 식물원 2층", addr:"수원시 권선구 수인로 154", running:"자유 관람 (예약 없이 현장 방문)",
+      fee:"무료", feeType:"free", feeMin:0,
+      age:"전체 관람가",
+      status:"관람 중", statusKind:"free", contact:"031-324-9104",
+      url:"https://www.namuk.or.kr/bbs/kr/168/2034/artclView.do",
+      elderScore:88,
+      elderReason:"살아 있는 나비를 직접 눈앞에서 볼 수 있는 무료 체험형 전시예요. 평소에 열지 않던 식물원 2층을 나비 정원으로 새로 꾸몄고, 따뜻한 실내에서 둘러볼 수 있습니다. 오전 10시~오후 5시, 매주 월요일은 쉬고 예약 없이 바로 가시면 돼요.",
+      tags:["전시","무료","나비","국립농업박물관","실내","체험"]
+    },
+    {
+      id:"sw-location", title:"수원 로케이션 DB 전시 · 체험", region:"수원", cat:"전시", group:"exhibit", genreLabel:"기획전시",
+      start:"2026-10-03", end:"2026-12-31", timeText:"화~토 09:00~22:00 · 일 09:00~18:00 (월 휴관)", day:true, evening:true,
+      venue:"수원시미디어센터 1·2층", addr:"수원시 팔달구 창룡대로 64", running:"자유 관람",
+      fee:"무료", feeType:"free", feeMin:0,
+      age:"전체 관람가",
+      status:"관람 중", statusKind:"free", contact:"031-215-3609",
+      url:"https://www.swcf.or.kr/?p=29_view&idx=3059",
+      elderScore:74,
+      elderReason:"익숙한 영화와 드라마에 나온 수원 곳곳의 촬영지를 소개하는 무료 전시예요. 수원시미디어센터 1·2층에서 12월 31일까지 열고, 레이어 스탬프로 내 엽서를 만들어 볼 수 있습니다. 화~토요일은 밤 10시까지 열어요.",
+      tags:["전시","무료","수원시미디어센터","영화","드라마","실내"]
+    },
+    {
       id:"sw-tradition", title:"수원전통문화관 <혜경궁홍씨의 봉수당 진찬연>", region:"수원", cat:"전시", group:"exhibit", genreLabel:"상설전시",
       start:"2024-12-24", end:"2026-12-31", timeText:"10:00~17:00 (화~토만 운영)", day:true, evening:false,
       venue:"수원전통문화관 식생활체험관 상설전시실", addr:"수원시 팔달구 정조로 893", running:"자유 관람",
@@ -1182,20 +1244,20 @@ footer .disclaimer{ line-height:1.65; }
       elderReason:"혜경궁 홍씨의 회갑연 기록을 바탕으로 차린 궁중 잔치상을 무료로 볼 수 있어요. 화~토요일 오전 10시부터 오후 5시까지이고, 12월 31일까지만 운영합니다. 주차장이 없어 장안동 공영주차장을 이용하셔야 해요.",
       tags:["전시","무료","궁중","전통문화관","행궁"]
     },
+    {
+      id:"sw-banksy", title:"<Who is Banksy> by Martinbull (뱅크시 사진전)", region:"수원", cat:"전시", group:"exhibit", genreLabel:"대관전시",
+      start:"2027-01-22", end:"2027-04-25", timeText:"10:00~18:00 (월요일 휴관)", day:true, evening:false,
+      venue:"경기아트센터 갤러리", addr:"수원시 팔달구 효원로307번길 20", running:"자유 관람",
+      fee:"성인 18,000원 · 청소년 14,000원 · 어린이 9,000원", feeType:"paid", feeMin:9000,
+      age:"전체 관람가",
+      status:"예매중", statusKind:"open", contact:"031-231-5511",
+      url:"https://www.ggac.or.kr/ggac/M0000155/show/view.do?idx=SM000251",
+      elderScore:60,
+      elderReason:"",
+      tags:["전시","뱅크시","사진전","경기아트센터"]
+    },
 
     /* ===== 동탄(화성) — 공연 ===== */
-    {
-      id:"dt-phil", title:"제17회 동탄필하모닉 오케스트라 정기연주회 <PASTORAL>", region:"동탄", cat:"공연", group:"music", genreLabel:"클래식",
-      start:"2026-12-15", end:"2026-12-15", timeText:"19:30 (1회)", day:false, evening:true,
-      venue:"동탄복합문화센터 반석아트홀", addr:"화성시 동탄구 노작로 134", running:"100분",
-      fee:"전석 무료 (1인 1티켓)", feeType:"free", feeMin:0,
-      age:"만 5세 이상",
-      status:"무료", statusKind:"free", contact:"010-5600-7639",
-      url:"https://www.hcf.or.kr/art/147?action=read&action-value=41329",
-      elderScore:84,
-      elderReason:"동탄 지역 오케스트라의 정기연주회로 전석 무료예요. 오늘(12월 15일) 저녁 7시 30분 공연이라 시간이 되면 바로 가실 수 있습니다. 건물 안 주차 공간이 매우 좁아 대중교통을 권해요.",
-      tags:["클래식","무료","동탄","반석아트홀","오케스트라"]
-    },
     {
       id:"dt-xmas-eve", title:"크리스마스 이브 콘서트", region:"동탄", cat:"공연", group:"music", genreLabel:"콘서트",
       start:"2026-12-24", end:"2026-12-24", timeText:"19:30 (1회)", day:false, evening:true,
@@ -1232,19 +1294,31 @@ footer .disclaimer{ line-height:1.65; }
       elderReason:"국립심포니오케스트라가 여는 2027 시즌 첫 무대예요. 오후 4시 낮 공연에 85분으로 짧아 어르신께 부담이 적고, 1만원짜리 A석(행복석)이 있습니다.",
       tags:["클래식","국립심포니","동탄","행복석","낮공연"]
     },
+    {
+      id:"dt-uri-saenal", title:"2027 화성아트홀 신년음악회 <우리의 새날>", region:"동탄", cat:"공연", group:"music", genreLabel:"신년음악회",
+      start:"2027-01-30", end:"2027-01-30", timeText:"17:00 (1회)", day:false, evening:true,
+      venue:"유앤아이센터 화성아트홀", addr:"화성시 태안로 145", running:"90분",
+      fee:"R석 50,000원 · S석 40,000원 · A석 30,000원 · 시야제한석 10,000원", feeType:"paid", feeMin:10000, feeFrom:10000,
+      age:"8세 이상",
+      status:"12.29(화) 14:00 예매 오픈", statusKind:"plan", contact:"1588-5234",
+      url:"https://hac.hcf.or.kr/pfmc/view.do?pfmcSn=2612180001",
+      elderScore:84,
+      elderReason:"새해를 여는 화성아트홀 신년음악회예요. 오후 5시에 시작하는 90분 공연이고, 시야 제한석이지만 1만원짜리 좌석도 있어 값 부담이 적습니다. 티켓은 12월 29일(화) 오후 2시부터 열려요.",
+      tags:["신년","음악회","화성아트홀","저렴","시야제한석"]
+    },
 
     /* ===== 동탄(화성) — 전시 ===== */
     {
-      id:"dt-share", title:"2026년도 화성예술지원 통합공모 성과공유주간 (아카이빙 전시)", region:"동탄", cat:"전시", group:"exhibit", genreLabel:"아카이빙 전시",
-      start:"2026-12-15", end:"2026-12-19", timeText:"상설 전시 (별도 예매 없이 자유 관람)", day:true, evening:false,
-      venue:"동탄복합문화센터 지하 1층 동탄아트스퀘어 · 1층 동탄아트스페이스", addr:"화성시 동탄구 노작로 134", running:"자유 관람",
+      id:"dt-hac-light", title:"화성예술의전당 미디어아트 상영 <HAC Winter Light>", region:"동탄", cat:"행사·체험", group:"exhibit", genreLabel:"미디어아트",
+      start:"2026-12-24", end:"2026-12-27", timeText:"18:00 / 19:00 / 20:00 / 21:00", day:false, evening:true,
+      venue:"화성예술의전당 동탄아트홀 야외 외벽 및 자라뫼공원", addr:"화성시 동탄구 노작로 11-1", running:"자유 관람",
       fee:"무료", feeType:"free", feeMin:0,
-      age:"전 연령",
-      status:"관람 중", statusKind:"free", contact:"031-290-4666",
-      url:"https://www.hcf.or.kr/hdmc/234?action=list&page=1",
-      elderScore:85,
-      elderReason:"화성 지역 예술가들의 1년 활동을 모은 무료 전시예요. 건물 1층과 지하 1층에서 열려 엘리베이터로 편하게 오가실 수 있고, 예매 없이 아무 때나 보실 수 있습니다. 12월 19일 토요일까지예요.",
-      tags:["전시","무료","동탄","지역예술","실내"]
+      age:"전체 관람가",
+      status:"행사 예정", statusKind:"free", contact:"1551-2313",
+      url:"https://hac.hcf.or.kr/pfmc/view.do?pfmcSn=2612170001",
+      elderScore:52,
+      elderReason:"",
+      tags:["미디어아트","무료","야외","동탄","크리스마스"]
     },
     {
       id:"dt-marslook", title:"2026 청년작가전 《MARSLOOK》 — 화성의 젊은 시선", region:"동탄", cat:"전시", group:"exhibit", genreLabel:"기획전시",
@@ -1259,9 +1333,21 @@ footer .disclaimer{ line-height:1.65; }
       tags:["전시","무료","동탄","청년작가","실내"]
     },
     {
+      id:"dt-prayer", title:"[대관전시] 낯선 기도", region:"동탄", cat:"전시", group:"exhibit", genreLabel:"대관전시",
+      start:"2026-12-16", end:"2026-12-23", timeText:"화~토 10:00~18:00 (일·월·공휴일 휴관)", day:true, evening:false,
+      venue:"화성열린문화예술공간 제2전시실", addr:"화성시 동탄구 동탄대로5길 21 라크몽 B동 3층", running:"자유 관람",
+      fee:"무료", feeType:"free", feeMin:0,
+      age:"전 연령",
+      status:"관람 중", statusKind:"free", contact:"031-8015-8100",
+      url:"http://has.hcf.or.kr/allexhibition/?idx=173",
+      elderScore:66,
+      elderReason:"",
+      tags:["전시","무료","동탄","대관전시"]
+    },
+    {
       id:"dt-space", title:"[대관전시] 우주보물", region:"동탄", cat:"전시", group:"exhibit", genreLabel:"대관전시",
       start:"2026-12-23", end:"2026-12-30", timeText:"화~토 운영 (요일별 시간은 전시장 안내)", day:true, evening:false,
-      venue:"화성열린문화예술공간 제1전시실", addr:"화성시 동탄대로 5길 라크몽 B동 3층", running:"자유 관람",
+      venue:"화성열린문화예술공간 제1전시실", addr:"화성시 동탄구 동탄대로5길 21 라크몽 B동 3층", running:"자유 관람",
       fee:"요금 안내 없음 (전시장 확인)", feeType:"unknown", feeMin:0,
       age:"전 연령",
       status:"개막 예정", statusKind:"open", contact:"031-8015-8100",
@@ -1269,6 +1355,18 @@ footer .disclaimer{ line-height:1.65; }
       elderScore:60,
       elderReason:"",
       tags:["전시","동탄","대관전시","라크몽"]
+    },
+    {
+      id:"dt-winterbloom", title:"[대관전시] 겨울 끝에 피는 빛", region:"동탄", cat:"전시", group:"exhibit", genreLabel:"대관전시",
+      start:"2026-12-29", end:"2026-12-31", timeText:"화~토 10:00~18:00 (일·월·공휴일 휴관)", day:true, evening:false,
+      venue:"화성열린문화예술공간 제2전시실", addr:"화성시 동탄구 동탄대로5길 21 라크몽 B동 3층", running:"자유 관람",
+      fee:"무료", feeType:"free", feeMin:0,
+      age:"전 연령",
+      status:"개막 예정", statusKind:"open", contact:"031-8015-8100",
+      url:"http://has.hcf.or.kr/allexhibition/?idx=176",
+      elderScore:66,
+      elderReason:"",
+      tags:["전시","무료","동탄","대관전시","라크몽"]
     }
   ];
 
